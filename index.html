@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FastAPI Demo - Frontend</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚀 FastAPI Demo</h1>
+            <p>Interactive Frontend for FastAPI Backend</p>
+        </div>
+
+        <div class="tabs">
+            <div class="tab active" onclick="showTab('users')">👥 Users</div>
+            <div class="tab" onclick="showTab('items')">📦 Items</div>
+            <div class="tab" onclick="showTab('stats')">📊 Statistics</div>
+            <div class="tab" onclick="showTab('health')">❤️ Health</div>
+        </div>
+
+        <!-- Users Tab -->
+        <div id="users" class="content">
+            <div class="section">
+                <h3>Create New User</h3>
+                <form id="createUserForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="userName">Name *</label>
+                            <input type="text" id="userName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="userEmail">Email *</label>
+                            <input type="email" id="userEmail" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="userAge">Age</label>
+                            <input type="number" id="userAge" min="0" max="150">
+                        </div>
+                        <div class="form-group">
+                            <label>&nbsp;</label>
+                            <input type="checkbox" id="userActive" checked>
+                            <label for="userActive">Active</label>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn">Create User</button>
+                </form>
+            </div>
+
+            <div class="section">
+                <h3>Get Users</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="userSkip">Skip</label>
+                        <input type="number" id="userSkip" value="0" min="0">
+                    </div>
+                    <div class="form-group">
+                        <label for="userLimit">Limit</label>
+                        <input type="number" id="userLimit" value="10" min="1" max="100">
+                    </div>
+                </div>
+                <input type="checkbox" id="activeOnly">
+                <label for="activeOnly">Active users only</label>
+                <button onclick="getUsers()" class="btn">Get Users</button>
+            </div>
+
+            <div id="usersResults" class="results" style="display: none;">
+                <h4>Results</h4>
+                <div id="usersResultsContent"></div>
+            </div>
+        </div>
+
+        <!-- Items Tab -->
+        <div id="items" class="content" style="display: none;">
+            <div class="section">
+                <h3>Create New Item</h3>
+                <form id="createItemForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="itemName">Name *</label>
+                            <input type="text" id="itemName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="itemCategory">Category *</label>
+                            <input type="text" id="itemCategory" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="itemPrice">Price *</label>
+                            <input type="number" id="itemPrice" step="0.01" min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label>&nbsp;</label>
+                            <input type="checkbox" id="itemInStock" checked>
+                            <label for="itemInStock">In Stock</label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="itemDescription">Description</label>
+                        <textarea id="itemDescription" rows="3"></textarea>
+                    </div>
+                    <button type="submit" class="btn">Create Item</button>
+                </form>
+            </div>
+
+            <div class="section">
+                <h3>Get Items</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="itemSkip">Skip</label>
+                        <input type="number" id="itemSkip" value="0" min="0">
+                    </div>
+                    <div class="form-group">
+                        <label for="itemLimit">Limit</label>
+                        <input type="number" id="itemLimit" value="10" min="1" max="100">
+                    </div>
+                </div>
+                <button onclick="getItems()" class="btn">Get Items</button>
+            </div>
+
+            <div id="itemsResults" class="results" style="display: none;">
+                <h4>Results</h4>
+                <div id="itemsResultsContent"></div>
+            </div>
+        </div>
+
+        <!-- Statistics Tab -->
+        <div id="stats" class="content" style="display: none;">
+            <div class="section">
+                <h3>Application Statistics</h3>
+                <button onclick="getStats()" class="btn">Get Statistics</button>
+                <div id="statsResults" class="results" style="display: none;">
+                    <h4>Statistics</h4>
+                    <div id="statsResultsContent"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Health Tab -->
+        <div id="health" class="content" style="display: none;">
+            <div class="section">
+                <h3>Health Check</h3>
+                <button onclick="checkHealth()" class="btn">Check Health</button>
+                <div id="healthResults" class="results" style="display: none;">
+                    <h4>Health Status</h4>
+                    <div id="healthResultsContent"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html> 
