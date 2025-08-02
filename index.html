@@ -3,152 +3,291 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FastAPI Demo - Frontend</title>
+    <title>FastAPI Demo - Vue 3 Frontend</title>
     <link rel="stylesheet" href="styles.css">
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
 </head>
 <body>
-    <div class="container">
-        <div class="header">
-            <h1>🚀 FastAPI Demo</h1>
-            <p>Interactive Frontend for FastAPI Backend</p>
-        </div>
-
-        <div class="tabs">
-            <div class="tab active" onclick="showTab('users')">👥 Users</div>
-            <div class="tab" onclick="showTab('items')">📦 Items</div>
-            <div class="tab" onclick="showTab('stats')">📊 Statistics</div>
-            <div class="tab" onclick="showTab('health')">❤️ Health</div>
-        </div>
-
-        <!-- Users Tab -->
-        <div id="users" class="content">
-            <div class="section">
-                <h3>Create New User</h3>
-                <form id="createUserForm">
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label for="userName">Name *</label>
-                            <input type="text" id="userName" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="userEmail">Email *</label>
-                            <input type="email" id="userEmail" required>
-                        </div>
-                    </div>
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label for="userAge">Age</label>
-                            <input type="number" id="userAge" min="0" max="150">
-                        </div>
-                        <div class="form-group">
-                            <label>&nbsp;</label>
-                            <input type="checkbox" id="userActive" checked>
-                            <label for="userActive">Active</label>
-                        </div>
-                    </div>
-                    <button type="submit" class="btn">Create User</button>
-                </form>
+    <div id="app">
+        <div class="container">
+            <div class="header">
+                <h1>🚀 FastAPI Demo</h1>
+                <p>Interactive Frontend for FastAPI Backend (Vue 3)</p>
             </div>
 
-            <div class="section">
-                <h3>Get Users</h3>
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="userSkip">Skip</label>
-                        <input type="number" id="userSkip" value="0" min="0">
-                    </div>
-                    <div class="form-group">
-                        <label for="userLimit">Limit</label>
-                        <input type="number" id="userLimit" value="10" min="1" max="100">
-                    </div>
-                </div>
-                <input type="checkbox" id="activeOnly">
-                <label for="activeOnly">Active users only</label>
-                <button onclick="getUsers()" class="btn">Get Users</button>
-            </div>
-
-            <div id="usersResults" class="results" style="display: none;">
-                <h4>Results</h4>
-                <div id="usersResultsContent"></div>
-            </div>
-        </div>
-
-        <!-- Items Tab -->
-        <div id="items" class="content" style="display: none;">
-            <div class="section">
-                <h3>Create New Item</h3>
-                <form id="createItemForm">
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label for="itemName">Name *</label>
-                            <input type="text" id="itemName" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="itemCategory">Category *</label>
-                            <input type="text" id="itemCategory" required>
-                        </div>
-                    </div>
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label for="itemPrice">Price *</label>
-                            <input type="number" id="itemPrice" step="0.01" min="0" required>
-                        </div>
-                        <div class="form-group">
-                            <label>&nbsp;</label>
-                            <input type="checkbox" id="itemInStock" checked>
-                            <label for="itemInStock">In Stock</label>
-                        </div>
-                    </div>
-                    <div class="form-group">
-                        <label for="itemDescription">Description</label>
-                        <textarea id="itemDescription" rows="3"></textarea>
-                    </div>
-                    <button type="submit" class="btn">Create Item</button>
-                </form>
-            </div>
-
-            <div class="section">
-                <h3>Get Items</h3>
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="itemSkip">Skip</label>
-                        <input type="number" id="itemSkip" value="0" min="0">
-                    </div>
-                    <div class="form-group">
-                        <label for="itemLimit">Limit</label>
-                        <input type="number" id="itemLimit" value="10" min="1" max="100">
-                    </div>
-                </div>
-                <button onclick="getItems()" class="btn">Get Items</button>
-            </div>
-
-            <div id="itemsResults" class="results" style="display: none;">
-                <h4>Results</h4>
-                <div id="itemsResultsContent"></div>
-            </div>
-        </div>
-
-        <!-- Statistics Tab -->
-        <div id="stats" class="content" style="display: none;">
-            <div class="section">
-                <h3>Application Statistics</h3>
-                <button onclick="getStats()" class="btn">Get Statistics</button>
-                <div id="statsResults" class="results" style="display: none;">
-                    <h4>Statistics</h4>
-                    <div id="statsResultsContent"></div>
+            <div class="tabs">
+                <div 
+                    v-for="tab in tabs" 
+                    :key="tab.id"
+                    class="tab" 
+                    :class="{ active: activeTab === tab.id }"
+                    @click="activeTab = tab.id"
+                >
+                    {{ tab.label }}
                 </div>
             </div>
-        </div>
 
-        <!-- Health Tab -->
-        <div id="health" class="content" style="display: none;">
-            <div class="section">
-                <h3>Health Check</h3>
-                <button onclick="checkHealth()" class="btn">Check Health</button>
-                <div id="healthResults" class="results" style="display: none;">
-                    <h4>Health Status</h4>
-                    <div id="healthResultsContent"></div>
+            <!-- Users Tab -->
+            <div v-if="activeTab === 'users'" class="content">
+                <div class="section">
+                    <h3>Create New User</h3>
+                    <form @submit.prevent="createUser">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="userName">Name *</label>
+                                <input 
+                                    type="text" 
+                                    id="userName" 
+                                    v-model="userForm.name" 
+                                    required
+                                >
+                            </div>
+                            <div class="form-group">
+                                <label for="userEmail">Email *</label>
+                                <input 
+                                    type="email" 
+                                    id="userEmail" 
+                                    v-model="userForm.email" 
+                                    required
+                                >
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="userAge">Age</label>
+                                <input 
+                                    type="number" 
+                                    id="userAge" 
+                                    v-model.number="userForm.age" 
+                                    min="0" 
+                                    max="150"
+                                >
+                            </div>
+                            <div class="form-group">
+                                <label>&nbsp;</label>
+                                <input 
+                                    type="checkbox" 
+                                    id="userActive" 
+                                    v-model="userForm.is_active"
+                                >
+                                <label for="userActive">Active</label>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn" :disabled="loading">
+                            {{ loading ? 'Creating...' : 'Create User' }}
+                        </button>
+                    </form>
                 </div>
+
+                <div class="section">
+                    <h3>Get Users</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="userSkip">Skip</label>
+                            <input 
+                                type="number" 
+                                id="userSkip" 
+                                v-model.number="userFilters.skip" 
+                                min="0"
+                            >
+                        </div>
+                        <div class="form-group">
+                            <label for="userLimit">Limit</label>
+                            <input 
+                                type="number" 
+                                id="userLimit" 
+                                v-model.number="userFilters.limit" 
+                                min="1" 
+                                max="100"
+                            >
+                        </div>
+                    </div>
+                    <input 
+                        type="checkbox" 
+                        id="activeOnly" 
+                        v-model="userFilters.activeOnly"
+                    >
+                    <label for="activeOnly">Active users only</label>
+                    <button @click="getUsers" class="btn" :disabled="loading">
+                        {{ loading ? 'Loading...' : 'Get Users' }}
+                    </button>
+                </div>
+
+                <div v-if="usersResults.length > 0" class="results">
+                    <h4>Users ({{ usersResults.length }})</h4>
+                    <div class="user-list">
+                        <div v-for="user in usersResults" :key="user.id" class="user-card">
+                            <h4>{{ user.name }}</h4>
+                            <p><strong>Email:</strong> {{ user.email }}</p>
+                            <p><strong>Age:</strong> {{ user.age || 'N/A' }}</p>
+                            <p><strong>Status:</strong> 
+                                <span :class="['status-badge', user.is_active ? 'status-active' : 'status-inactive']">
+                                    {{ user.is_active ? 'Active' : 'Inactive' }}
+                                </span>
+                            </p>
+                            <p><strong>ID:</strong> {{ user.id }}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Items Tab -->
+            <div v-if="activeTab === 'items'" class="content">
+                <div class="section">
+                    <h3>Create New Item</h3>
+                    <form @submit.prevent="createItem">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="itemName">Name *</label>
+                                <input 
+                                    type="text" 
+                                    id="itemName" 
+                                    v-model="itemForm.name" 
+                                    required
+                                >
+                            </div>
+                            <div class="form-group">
+                                <label for="itemCategory">Category *</label>
+                                <input 
+                                    type="text" 
+                                    id="itemCategory" 
+                                    v-model="itemForm.category" 
+                                    required
+                                >
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="itemPrice">Price *</label>
+                                <input 
+                                    type="number" 
+                                    id="itemPrice" 
+                                    v-model.number="itemForm.price" 
+                                    step="0.01" 
+                                    min="0" 
+                                    required
+                                >
+                            </div>
+                            <div class="form-group">
+                                <label>&nbsp;</label>
+                                <input 
+                                    type="checkbox" 
+                                    id="itemInStock" 
+                                    v-model="itemForm.in_stock"
+                                >
+                                <label for="itemInStock">In Stock</label>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="itemDescription">Description</label>
+                            <textarea 
+                                id="itemDescription" 
+                                v-model="itemForm.description" 
+                                rows="3"
+                            ></textarea>
+                        </div>
+                        <button type="submit" class="btn" :disabled="loading">
+                            {{ loading ? 'Creating...' : 'Create Item' }}
+                        </button>
+                    </form>
+                </div>
+
+                <div class="section">
+                    <h3>Get Items</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="itemSkip">Skip</label>
+                            <input 
+                                type="number" 
+                                id="itemSkip" 
+                                v-model.number="itemFilters.skip" 
+                                min="0"
+                            >
+                        </div>
+                        <div class="form-group">
+                            <label for="itemLimit">Limit</label>
+                            <input 
+                                type="number" 
+                                id="itemLimit" 
+                                v-model.number="itemFilters.limit" 
+                                min="1" 
+                                max="100"
+                            >
+                        </div>
+                    </div>
+                    <button @click="getItems" class="btn" :disabled="loading">
+                        {{ loading ? 'Loading...' : 'Get Items' }}
+                    </button>
+                </div>
+
+                <div v-if="itemsResults.length > 0" class="results">
+                    <h4>Items ({{ itemsResults.length }})</h4>
+                    <div class="item-list">
+                        <div v-for="item in itemsResults" :key="item.id" class="item-card">
+                            <h4>{{ item.name }}</h4>
+                            <p><strong>Description:</strong> {{ item.description || 'N/A' }}</p>
+                            <p><strong>Price:</strong> ${{ item.price }}</p>
+                            <p><strong>Category:</strong> {{ item.category }}</p>
+                            <p><strong>Stock:</strong> 
+                                <span :class="['status-badge', item.in_stock ? 'status-active' : 'status-inactive']">
+                                    {{ item.in_stock ? 'In Stock' : 'Out of Stock' }}
+                                </span>
+                            </p>
+                            <p><strong>ID:</strong> {{ item.id }}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Statistics Tab -->
+            <div v-if="activeTab === 'stats'" class="content">
+                <div class="section">
+                    <h3>Application Statistics</h3>
+                    <button @click="getStats" class="btn" :disabled="loading">
+                        {{ loading ? 'Loading...' : 'Get Statistics' }}
+                    </button>
+                    <div v-if="statsData" class="results">
+                        <h4>Statistics</h4>
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <div class="stat-number">{{ statsData.total_users }}</div>
+                                <div class="stat-label">Total Users</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-number">{{ statsData.active_users }}</div>
+                                <div class="stat-label">Active Users</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-number">{{ statsData.total_items }}</div>
+                                <div class="stat-label">Total Items</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-number">{{ statsData.items_in_stock }}</div>
+                                <div class="stat-label">Items In Stock</div>
+                            </div>
+                        </div>
+                        <div class="json-display">{{ JSON.stringify(statsData, null, 2) }}</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Health Tab -->
+            <div v-if="activeTab === 'health'" class="content">
+                <div class="section">
+                    <h3>Health Check</h3>
+                    <button @click="checkHealth" class="btn" :disabled="loading">
+                        {{ loading ? 'Checking...' : 'Check Health' }}
+                    </button>
+                    <div v-if="healthData" class="results">
+                        <h4>Health Status</h4>
+                        <div class="json-display">{{ JSON.stringify(healthData, null, 2) }}</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Message Display -->
+            <div v-if="message" :class="['message', messageType]">
+                {{ message }}
             </div>
         </div>
     </div>
