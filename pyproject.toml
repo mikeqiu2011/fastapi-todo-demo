@@ -1,0 +1,23 @@
+[project]
+name = "fastapi-demo"
+version = "0.1.0"
+description = "A FastAPI demo application with various endpoints and features"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.104.0",
+    "uvicorn[standard]>=0.24.0",
+    "pydantic>=2.5.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "httpx>=0.25.0",
+]
+
+[tool.uvicorn]
+app = "main:app"
+host = "0.0.0.0"
+port = 8000
+reload = true
